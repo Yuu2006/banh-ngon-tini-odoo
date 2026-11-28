@@ -13,7 +13,7 @@ services:
         target: /docker-entrypoint-initdb.d/dump.sql.gz
         read_only: true
         bind:
-          create_host_path: false # a missing file must fail, not become an empty directory
+          create_host_path: false # Docker Desktop on Windows ignores this and creates an empty directory; startup still fails
     healthcheck:
       # TCP opens only after initdb is done; demo_restore_done is created by the dump's last statement
       test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "odoo", "-d", "Odoo-Bakery-Master-Data", "-c", "SELECT 1 FROM demo_restore_done"]
