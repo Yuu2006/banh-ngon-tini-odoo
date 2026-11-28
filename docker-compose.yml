@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: Odoo-Bakery-Master-Data
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo # dev only, the db port is not published
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # loaded by the postgres image only when db-data is empty
+      - ${BACKUP_DIR:-./backup}/dump.sql.gz:/docker-entrypoint-initdb.d/dump.sql.gz:ro
+    healthcheck:
+      # TCP opens only after initdb is done; demo_restore_done is created by the dump's last statement
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "odoo", "-d", "Odoo-Bakery-Master-Data", "-c", "SELECT 1 FROM demo_restore_done"]
+      interval: 5s
+      retries: 5
+      start_period: 10m
+
+  odoo:
+    image: odoo:20.0-20261112
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    ports:
+      - "127.0.0.1:${ODOO_PORT:-8069}:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ${BACKUP_DIR:-./backup}/filestore:/backup/filestore:ro
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        fs=/var/lib/odoo/filestore/Odoo-Bakery-Master-Data
+        if [ ! -d $$fs ]; then
+          # copy then rename, so an interrupted copy is retried
+          rm -rf $$fs.tmp
+          mkdir -p /var/lib/odoo/filestore
+          cp -r /backup/filestore $$fs.tmp
+          mv $$fs.tmp $$fs
+        fi
+        exec /entrypoint.sh odoo -d Odoo-Bakery-Master-Data --db-filter '^Odoo-Bakery-Master-Data$$' --no-database-list "$$@"
+      - odoo-start # $$0; arguments of `docker compose run odoo ...` follow as $$@
+
+volumes:
+  db-data:
+  odoo-data:
