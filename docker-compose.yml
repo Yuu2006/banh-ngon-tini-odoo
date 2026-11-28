@@ -8,7 +8,12 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
       # loaded by the postgres image only when db-data is empty
-      - ${BACKUP_DIR:-./backup}/dump.sql.gz:/docker-entrypoint-initdb.d/dump.sql.gz:ro
+      - type: bind
+        source: ${BACKUP_DIR:-./backup}/dump.sql.gz
+        target: /docker-entrypoint-initdb.d/dump.sql.gz
+        read_only: true
+        bind:
+          create_host_path: false # a missing file must fail, not become an empty directory
     healthcheck:
       # TCP opens only after initdb is done; demo_restore_done is created by the dump's last statement
       test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "odoo", "-d", "Odoo-Bakery-Master-Data", "-c", "SELECT 1 FROM demo_restore_done"]
@@ -29,13 +34,22 @@ services:
       - "127.0.0.1:${ODOO_PORT:-8069}:8069"
     volumes:
       - odoo-data:/var/lib/odoo
-      - ${BACKUP_DIR:-./backup}/filestore:/backup/filestore:ro
+      - type: bind
+        source: ${BACKUP_DIR:-./backup}/filestore
+        target: /backup/filestore
+        read_only: true
+        bind:
+          create_host_path: false
     entrypoint:
       - bash
       - -ec
       - |
         fs=/var/lib/odoo/filestore/Odoo-Bakery-Master-Data
         if [ ! -d $$fs ]; then
+          if [ -z "$$(ls -A /backup/filestore)" ]; then
+            echo "ERROR: /backup/filestore is empty. Restore the backup/filestore folder, then start again." >&2
+            exit 1
+          fi
           # copy then rename, so an interrupted copy is retried
           rm -rf $$fs.tmp
           mkdir -p /var/lib/odoo/filestore
