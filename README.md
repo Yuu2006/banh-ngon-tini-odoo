@@ -11,8 +11,6 @@ Dữ liệu demo của một tiệm bánh trên Odoo 20.0 Community và PostgreS
 
 ## Chạy
 
-Repo này ở chế độ riêng tư: bạn cần được mời vào repo và đã đăng nhập GitHub trên máy (ví dụ bằng `gh auth login`, hoặc dùng token).
-
 ```
 git clone https://github.com/Yuu2006/banh-ngon-tini-odoo.git
 cd banh-ngon-tini-odoo
