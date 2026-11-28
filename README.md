@@ -31,8 +31,8 @@ Mật khẩu chung: `BanhTini-demo-2026`
 | Tài khoản | Quyền |
 |---|---|
 | `admin` | Quản trị hệ thống (Cài đặt) và quản trị các ứng dụng |
-| `demo1` | Quản trị hệ thống (Cài đặt) và quản trị các ứng dụng |
-| `demo2` | Quản trị hệ thống (Cài đặt) và quản trị các ứng dụng |
+| `demo1` | Như `admin`, nhưng không thấy ứng dụng Tuyển dụng và Live Chat |
+| `demo2` | Như `demo1` |
 | `demo3` | Người dùng thường: Mua hàng và Điểm bán hàng (không có Cài đặt) |
 
 Dữ liệu Điểm bán hàng (POS) có sẵn **một ca đang mở**. Bạn có thể bán tiếp trong ca đó hoặc đóng ca.
