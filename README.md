@@ -11,16 +11,16 @@ Dữ liệu demo của một tiệm bánh trên Odoo 20.0 Community và PostgreS
 
 ## Chạy
 
-Thay `<URL-repo>` bằng địa chỉ của repo này:
+Repo này ở chế độ riêng tư: bạn cần được mời vào repo và đã đăng nhập GitHub trên máy (ví dụ bằng `gh auth login`, hoặc dùng token).
 
 ```
-git clone <URL-repo> tini
-cd tini
+git clone https://github.com/Yuu2006/banh-ngon-tini-odoo.git
+cd banh-ngon-tini-odoo
 docker compose pull
 docker compose up -d
 ```
 
-Đừng bỏ qua `docker compose pull`: file dump cần PostgreSQL 16.10 trở lên, image `postgres:16` cũ có sẵn trên máy sẽ làm khôi phục lỗi.
+Phiên bản image được ghim trong `docker-compose.yml` (file dump cần PostgreSQL 16.10 trở lên, repo dùng `postgres:16.16`).
 
 Lần đầu mất vài phút (chưa tính thời gian tải image). Sau khi lệnh chạy xong, Odoo còn cần thêm một lúc để chép file và khởi động. Mở http://localhost:8069 để đăng nhập. Xem tiến trình bằng `docker compose logs -f` (Ctrl+C để thoát).
 
@@ -31,11 +31,13 @@ Mật khẩu chung: `BanhTini-demo-2026`
 | Tài khoản | Quyền |
 |---|---|
 | `admin` | Quản trị hệ thống (Cài đặt) và quản trị các ứng dụng |
-| `demo1` | Như `admin`, nhưng không thấy ứng dụng Tuyển dụng và Live Chat |
+| `demo1` | Như `admin`, nhưng không thấy ứng dụng Tuyển dụng và Live Chat, không có quyền quản lý Nghỉ phép |
 | `demo2` | Như `demo1` |
 | `demo3` | Người dùng thường: Mua hàng và Điểm bán hàng (không có Cài đặt) |
 
 Dữ liệu Điểm bán hàng (POS) có sẵn **một ca đang mở**. Bạn có thể bán tiếp trong ca đó hoặc đóng ca.
+
+Dữ liệu dừng ở ngày 28/11/2026. Lần khởi động đầu, Odoo chạy các tác vụ định kỳ đã quá hạn và có thể tạo thêm bản ghi, nên số đếm có thể lệch. Các lô thành phẩm hết hạn trong khoảng 30/11/2026 đến 04/12/2026, sau đó sẽ hiện là đã hết hạn.
 
 ## Đổi cổng
 
@@ -44,6 +46,8 @@ cp .env.example .env
 ```
 
 Sửa `ODOO_PORT` trong file `.env` (ví dụ `8070`), chạy `docker compose up -d`, rồi mở `http://localhost:8070`.
+
+Mẹo: nếu máy đang chạy một Odoo khác, hãy dùng cổng khác và mở `http://127.0.0.1:<cổng>`, vì cookie của `localhost` dùng chung cho mọi cổng.
 
 ## Dừng và chạy lại
 
@@ -65,13 +69,15 @@ docker compose up -d
 
 ## Lần chạy đầu bị lỗi
 
-Nếu lần chạy đầu bị lỗi hoặc bị ngắt giữa chừng (ví dụ `db` báo `unhealthy` hoặc `exited`), chạy lại `up` là không đủ vì database đang dở dang:
+Phần này chỉ dành cho khi chưa chạy thành công lần nào. Xem trạng thái bằng `docker compose ps -a`, xem nguyên nhân bằng `docker compose logs db` và `docker compose logs odoo`.
+
+**`odoo` báo `exited`, còn `db` báo `healthy`:** database vẫn ổn, **không cần** `down -v`. Sửa theo lỗi trong log rồi chạy `docker compose up -d`. Nếu log báo `/backup/filestore is empty`, chạy `git restore backup` trước.
+
+**`db` báo `unhealthy` hoặc `exited`** (ví dụ bị ngắt giữa chừng): chạy lại `up` là không đủ vì database đang dở dang:
 
 1. `docker compose down -v` (xóa dữ liệu trong Docker, gồm cả thay đổi của bạn).
 2. Kiểm tra thư mục `backup/`. Nếu `dump.sql.gz` hoặc file trong `filestore/` bị thiếu, Docker có thể đã tạo một thư mục rỗng cùng tên: xóa thư mục rỗng đó rồi chạy `git restore backup`.
-3. `docker compose pull`, sau đó `docker compose up -d`.
-
-Xem nguyên nhân bằng `docker compose logs db` và `docker compose logs odoo`.
+3. `docker compose up -d`.
 
 ## Lưu ý bảo mật
 
