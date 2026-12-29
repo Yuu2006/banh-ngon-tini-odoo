@@ -22,7 +22,7 @@ services:
       start_period: 10m
 
   odoo:
-    image: odoo:20.0-20261112
+    image: odoo:20.0-20261123
     depends_on:
       db:
         condition: service_healthy

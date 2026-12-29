@@ -27,9 +27,9 @@ Lần đầu mất vài phút (chưa tính thời gian tải image). Sau khi l�
 Được cài tự động khi khởi động.
 
 - `bctc_tini`: báo cáo tài chính B01-DN, B02-DN và dashboard tài chính (Hóa đơn > Báo cáo). Xem `addons/bctc_tini/README.md`.
-- `tini_sale_rules`: trần giảm giá theo danh mục hoặc sản phẩm (POS, đơn bán, web) và cập nhật giá theo hạng ngay trên web. Dữ liệu demo **chưa đặt mức trần nào**: điền ô "Giảm tối đa (%)" ở danh mục web hoặc sản phẩm (0 là không giới hạn).
+- `tini_sale_rules`: trần giảm giá theo danh mục hoặc sản phẩm (POS, đơn bán, web) và cập nhật giá theo hạng ngay trên web. Dữ liệu demo đặt trần **30%** cho các loại bánh. Đổi ở ô "Giảm tối đa (%)" trên danh mục web hoặc sản phẩm (mức riêng của sản phẩm ghi đè danh mục, 0 là không giới hạn).
 
-Nếu bạn đã chạy bản cũ của repo, sau `git pull` chạy `docker compose up -d` là đủ, không cần `down -v`.
+Nếu bạn đã chạy bản cũ của repo, sau `git pull` phải làm lại từ đầu (xem "Làm lại từ đầu") thì mới có dữ liệu mới.
 
 ## Tài khoản demo
 
@@ -41,10 +41,13 @@ Mật khẩu chung: `BanhTini-demo-2026`
 | `demo1` | Như `admin`, nhưng không thấy ứng dụng Tuyển dụng và Live Chat, không có quyền quản lý Nghỉ phép |
 | `demo2` | Như `demo1` |
 | `demo3` | Người dùng thường: Mua hàng và Điểm bán hàng (không có Cài đặt) |
+| `demo4` | Quản trị hệ thống và các ứng dụng |
 
 Dữ liệu Điểm bán hàng (POS) có sẵn **một ca đang mở**. Bạn có thể bán tiếp trong ca đó hoặc đóng ca.
 
-Dữ liệu dừng ở ngày 28/11/2026. Lần khởi động đầu, Odoo chạy các tác vụ định kỳ đã quá hạn và có thể tạo thêm bản ghi, nên số đếm có thể lệch. Các lô thành phẩm hết hạn trong khoảng 30/11/2026 đến 04/12/2026, sau đó sẽ hiện là đã hết hạn.
+Dữ liệu lấy từ máy chủ của nhóm ngày 29/12/2026. Lần khởi động đầu, Odoo chạy các tác vụ định kỳ đã quá hạn và có thể tạo thêm bản ghi, nên số đếm có thể lệch. Bánh thành phẩm có hạn sử dụng vài ngày nên nhiều lô sẽ hiện là đã hết hạn.
+
+Đã bỏ hoặc thay trước khi công bố: tên, email, số điện thoại thật; mật khẩu và khóa API; máy chủ gửi mail (email sẽ không gửi được); lịch sử chat; số tài khoản ngân hàng (mã VietQR trong demo trỏ tới số giả `0000000000`, **đừng chuyển tiền theo mã này**).
 
 ## Đổi cổng
 

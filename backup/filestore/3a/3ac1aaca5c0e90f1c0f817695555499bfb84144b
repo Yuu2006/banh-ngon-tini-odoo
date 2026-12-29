@@ -1,0 +1,65 @@
+
+            // Simplified color-contrast function to replicate bootstrap in report preview.
+            @function preview-color-contrast($background) {
+                @if (lightness($background) > 50) {
+                    @return black;
+                } @else {
+                    @return white;
+                }
+            }
+
+            .o_border_color {
+                border-color: #000000;
+            }
+
+            .o_bg_color {
+                background-color: #000000;
+            }
+
+            .o_bg_color_15 {
+                background-color: rgba(0, 0, 0, .15);
+            }
+
+            .o_color_company_1 {
+                .o_border_color {
+                    border-color: #f7b8ff;
+                }
+
+                &.o_bg_color, .o_bg_color {
+                    background-color: #f7b8ff;
+                }
+
+                .o_bg_color_15 {
+                    background-color: rgba(#f7b8ff, .15);
+                }
+            }
+
+            .o_company_1_layout {
+                font-family: Lato;
+
+                h2 {
+                    color: #f7b8ff;
+                }
+
+                #informations strong {
+                    color: #000000;
+                }
+
+                .o_total strong {
+                    color: #f7b8ff;
+                }
+
+                .o_company_tagline {
+                    color: #f7b8ff
+                }
+
+                    &.o_report_layout_boxed {
+                        #total .o_total td {
+                            background-color: #f7b8ff;
+
+                            strong {
+                                color: preview-color-contrast(#f7b8ff);
+                            }
+                        }
+                    }
+            }
