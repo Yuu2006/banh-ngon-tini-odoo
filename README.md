@@ -22,6 +22,15 @@ Phiên bản image được ghim trong `docker-compose.yml` (file dump cần Pos
 
 Lần đầu mất vài phút (chưa tính thời gian tải image). Sau khi lệnh chạy xong, Odoo còn cần thêm một lúc để chép file và khởi động. Mở http://localhost:8069 để đăng nhập. Xem tiến trình bằng `docker compose logs -f` (Ctrl+C để thoát).
 
+## Module tự viết (thư mục `addons/`)
+
+Được cài tự động khi khởi động.
+
+- `bctc_tini`: báo cáo tài chính B01-DN, B02-DN và dashboard tài chính (Hóa đơn > Báo cáo). Xem `addons/bctc_tini/README.md`.
+- `tini_sale_rules`: trần giảm giá theo danh mục hoặc sản phẩm (POS, đơn bán, web) và cập nhật giá theo hạng ngay trên web. Dữ liệu demo **chưa đặt mức trần nào**: điền ô "Giảm tối đa (%)" ở danh mục web hoặc sản phẩm (0 là không giới hạn).
+
+Nếu bạn đã chạy bản cũ của repo, sau `git pull` chạy `docker compose up -d` là đủ, không cần `down -v`.
+
 ## Tài khoản demo
 
 Mật khẩu chung: `BanhTini-demo-2026`

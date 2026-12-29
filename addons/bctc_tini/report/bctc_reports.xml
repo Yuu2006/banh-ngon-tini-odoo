@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_b01" model="ir.actions.report">
+        <field name="name">B01-DN Báo cáo tình hình tài chính</field>
+        <field name="model">bctc.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bctc_tini.report_b01</field>
+        <field name="print_report_name">'B01-DN'</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+    <record id="action_report_b01_html" model="ir.actions.report">
+        <field name="name">B01-DN Báo cáo tình hình tài chính (xem)</field>
+        <field name="model">bctc.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">bctc_tini.report_b01</field>
+    </record>
+    <record id="action_report_b02" model="ir.actions.report">
+        <field name="name">B02-DN Báo cáo kết quả hoạt động kinh doanh</field>
+        <field name="model">bctc.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bctc_tini.report_b02</field>
+        <field name="print_report_name">'B02-DN'</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+    <record id="action_report_b02_html" model="ir.actions.report">
+        <field name="name">B02-DN Báo cáo kết quả hoạt động kinh doanh (xem)</field>
+        <field name="model">bctc.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">bctc_tini.report_b02</field>
+    </record>
+</odoo>

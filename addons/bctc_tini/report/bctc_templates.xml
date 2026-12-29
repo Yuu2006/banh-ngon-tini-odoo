@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_bctc_body">
+        <div class="page" style="font-size: 12px;">
+            <div class="row">
+                <div class="col-7">
+                    <div>Đơn vị báo cáo: <strong t-out="company.name"/></div>
+                    <div>Địa chỉ: <t t-out="address"/></div>
+                </div>
+                <div class="col-5 text-center">
+                    <strong t-out="form_code"/>
+                    <div class="fst-italic">Cấu trúc chỉ tiêu theo TT 200/2014/TT-BTC</div>
+                </div>
+            </div>
+            <h4 class="text-center mt-3 mb-0" t-out="title"/>
+            <div class="text-center fst-italic mb-3" t-out="subtitle"/>
+            <div class="text-end fst-italic">Đơn vị tính: đồng</div>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr class="text-center">
+                        <th>Chỉ tiêu</th>
+                        <th style="width: 8%;">Mã số</th>
+                        <th style="width: 20%;" t-out="headers[0]"/>
+                        <th style="width: 20%;" t-out="headers[1]"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="lines" t-as="line" t-att-class="'fw-bold' if line['level'] == 0 else ''">
+                        <td t-att-style="'padding-left: %spx;' % (4 + 14 * line['level'])" t-out="line['name']"/>
+                        <td class="text-center" t-out="line['code']"/>
+                        <td class="text-end" t-out="fmt(line['v1'])"/>
+                        <td class="text-end" t-out="fmt(line['v2'])"/>
+                    </tr>
+                </tbody>
+            </table>
+            <div t-foreach="checks" t-as="check" t-att-class="'text-success' if check[2] else 'text-danger fw-bold'">
+                Kiểm tra: <t t-out="check[0]"/> = <t t-out="fmt(check[1])"/>
+            </div>
+            <div t-if="unmapped" class="text-danger">
+                Tài khoản lãi lỗ chưa đưa vào chỉ tiêu nào: <t t-out="', '.join(unmapped)"/>
+            </div>
+            <p class="fst-italic mt-2" style="font-size: 10px;">
+                Ghi chú: Số âm ghi trong ngoặc đơn. Thông tư 99/2025/TT-BTC (hiệu lực từ 01/01/2026) thay thế TT 200
+                và đổi tên mẫu B01-DN thành "Báo cáo tình hình tài chính"; cần đối chiếu mã chỉ tiêu với Phụ lục IV TT 99
+                trước khi nộp. Số liệu lấy từ bút toán đã ghi sổ trên Odoo, chưa có bút toán kết chuyển lãi lỗ (911).
+            </p>
+            <div class="row mt-4 text-center">
+                <div class="col-4"><strong>Người lập biểu</strong><div class="fst-italic">(Ký, họ tên)</div></div>
+                <div class="col-4"><strong>Kế toán trưởng</strong><div class="fst-italic">(Ký, họ tên)</div></div>
+                <div class="col-4"><strong>Giám đốc</strong><div class="fst-italic">(Ký, họ tên, đóng dấu)</div></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_b01">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-set="form_code" t-value="'Mẫu số B 01 - DN'"/>
+                <t t-set="title" t-value="'BÁO CÁO TÌNH HÌNH TÀI CHÍNH (BẢNG CÂN ĐỐI KẾ TOÁN)'"/>
+                <t t-set="subtitle" t-value="'Tại ngày %s' % date_to.strftime('%d/%m/%Y')"/>
+                <t t-call="bctc_tini.report_bctc_body"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_b02">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-set="form_code" t-value="'Mẫu số B 02 - DN'"/>
+                <t t-set="title" t-value="'BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH'"/>
+                <t t-set="subtitle" t-value="'Từ ngày %s đến ngày %s' % (date_from.strftime('%d/%m/%Y'), date_to.strftime('%d/%m/%Y'))"/>
+                <t t-call="bctc_tini.report_bctc_body"/>
+            </t>
+        </t>
+    </template>
+</odoo>
